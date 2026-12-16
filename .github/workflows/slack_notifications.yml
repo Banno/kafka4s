@@ -1,8 +1,11 @@
 name: Slack Notifications
 
 on:
-  pull_request:
-    types: [opened, reopened, closed]
+  # pull_request_target (not pull_request) so Slack notifications are always sent,
+  # even when the PR has a merge conflict. pull_request does not run on conflicted PRs.
+  # Safe as long as this workflow never checks out or runs PR head code.
+  pull_request_target:
+    types: [opened, reopened]
 
 permissions: {}
 
@@ -10,7 +13,7 @@ jobs:
   opened:
     name: Notify on Opened and Reopened PR
     # only notify when a PR is opened or reopened and it wasn't created by banno-diy-steward
-    if: ${{ (github.event.action == 'opened' || github.event.action == 'reopened') && github.event.pull_request.user.login != 'banno-diy-steward[bot]' }}
+    if: ${{ (github.event.action == 'opened' || github.event.action == 'reopened') && github.event.pull_request.user.type != 'Bot' && !endsWith(github.event.pull_request.user.login, '-bot') && github.event.pull_request.user.login != 'banno-autobot' }}
     runs-on: ubuntu-latest
     steps:
       - name: Send custom JSON data to Slack workflow
