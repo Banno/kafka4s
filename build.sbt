@@ -26,7 +26,7 @@ lazy val Vulnerables = new {
   val at_yawk_lz4Java = "1.15.0" // GHSA-cmp6-m4wj-q63q, GHSA-mcr4-qmvw-px4g
   val jackson = "2.23.0" // GHSA-72hv-8253-57qq
   val httpCore5 = "5.5" // GHSA-hf6x-8p5f-cgmf
-  val httpClient5 = "5.6.5" // GHSA-hjcp-jmpx-g3qm
+  val httpClient5 = "5.6.6" // GHSA-hjcp-jmpx-g3qm
 }
 
 val V = new {
